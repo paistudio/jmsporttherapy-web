@@ -24,6 +24,7 @@ const year = new Date().getFullYear();
       <p><a href={site.youtube} target="_blank" rel="noopener">YouTube</a></p>
     </div>
   </div>
+  <div class="w giant" aria-hidden="true"><img src="/logo/jmsport-horizontal-color-dark-bg.svg" alt="" width="3240" height="700" loading="lazy" /></div>
   <div class="w base">
     <span>© {year} {site.name}</span>
     <a href="/brand">Brand guideline</a>
@@ -38,7 +39,9 @@ const year = new Date().getFullYear();
   p{color:#e7ecff;font-size:15.5px;margin:0 0 6px}
   a{color:#fff;text-underline-offset:3px}
   .hr{display:flex;justify-content:space-between;gap:12px;max-width:240px}
-  .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.2);margin-top:48px;padding-block:22px;font-size:14px;color:#c9d3ff}
+  .giant{margin-top:72px}
+  .giant img{width:100%;height:auto}
+  .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.2);margin-top:40px;padding-block:22px;font-size:14px;color:#c9d3ff}
   @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
   @media (max-width:560px){.grid{grid-template-columns:1fr}}
 </style>
