@@ -3,33 +3,33 @@ import Base from '../layouts/Base.astro';
 import WaIcon from '../components/WaIcon.astro';
 import { site, waLink } from '../data/site';
 
+// Copy follows the current jmsportmassage.com (Dec 2026). Hours and WhatsApp
+// use the client-confirmed values in site.ts, not the old site's.
 const services = [
-  { t: 'Terapi cedera olahraga', d: 'Untuk keluhan keseleo, otot tertarik, dan nyeri setelah olahraga atau aktivitas fisik.', img: '/img/legexam.webp' },
-  { t: 'Sport massage & recovery', d: 'Membantu otot pulih setelah latihan berat, pertandingan, atau lari jarak jauh.', img: '/img/calf.webp' },
-  { t: 'Terapi tulang & sendi', d: 'Untuk keluhan gerak dan nyeri sendi yang sering muncul sehari-hari.', img: '/img/knee2.webp' },
-  { t: 'Pijat relaksasi', d: 'Melepas pegal dan capek setelah kerja atau aktivitas harian.', img: '/img/back2.webp' },
-  { t: 'Cupping', d: 'Terapi bekam sebagai bagian dari program pemulihan, sesuai kondisi Anda.', img: null },
-  { t: 'Dry needling', d: 'Teknik jarum kering pada titik otot tertentu, dilakukan setelah pemeriksaan.', img: null },
+  { t: 'Terapi Cedera Olahraga', d: 'Penanganan khusus untuk sprain, strain, dan nyeri otot akibat aktivitas fisik.' },
+  { t: 'Sport Massage & Recovery', d: 'Mempercepat pemulihan otot setelah aktivitas berat dan membantu meningkatkan performa.' },
+  { t: 'Pijat Relaksasi & Capek', d: 'Mengurangi ketegangan dari rutinitas harian dan membantu tubuh lebih rileks.' },
+  { t: 'Terapi Tulang & Sendi', d: 'Optimasi fungsi gerak tubuh dan penanganan keluhan sendi yang sering terjadi.' },
 ];
 
-const who = [
-  { t: 'Atlet dan pelari', d: 'Persiapan, pemulihan, dan penanganan cedera saat berlatih.', img: '/img/stretch.webp', alt: 'Pelari meregangkan kaki sebelum latihan' },
-  { t: 'Pekerja kantoran', d: 'Pegal leher, bahu, dan punggung karena lama duduk.', img: '/img/back2.webp', alt: 'Terapis memijat punggung pasien' },
-  { t: 'Aktif sehari-hari', d: 'Ibu rumah tangga, orang tua, dan siapa saja yang ingin bergerak nyaman.', img: '/img/feet.webp', alt: 'Terapis menangani telapak kaki pasien' },
+const why = [
+  { t: 'Ahli Berpengalaman', d: 'Tim terapis profesional dengan pengalaman bertahun-tahun dalam penanganan cedera dan terapi.' },
+  { t: 'Lokasi Strategis', d: 'Terletak di pusat Driyorejo, Gresik dengan parkir luas dan akses mudah dari berbagai area.' },
+  { t: 'Harga Terjangkau', d: 'Layanan berkualitas dengan nilai yang kompetitif, fokus pada hasil tanpa mengorbankan kenyamanan.' },
+  { t: 'Penanganan Personal', d: 'Setiap klien mendapatkan program terapi yang disesuaikan dengan keluhan, target, dan kondisi tubuh.' },
 ];
 
-const steps = [
-  { t: 'Chat WhatsApp', d: 'Ceritakan keluhan Anda dan pilih jadwal yang cocok.' },
-  { t: 'Datang ke klinik', d: 'Terapis memeriksa kondisi dan menjelaskan rencana terapi.' },
-  { t: 'Sesi terapi', d: 'Satu sesi biasanya 60–90 menit, menyesuaikan keluhan.' },
+// Real Google reviews as quoted on jmsportmassage.com.
+const reviews = [
+  { n: 'Nahidlul Umam', q: 'Selalu menjadi pilihan ketika ada trouble dengan tulang atau otot.' },
+  { n: 'Firdaus Arvidian Purnomo', q: 'Saya datang dengan keluhan syaraf terjepit di area pinggul dan kaki kanan, sekali di terapi pijat di sini langsung sembuh!' },
+  { n: 'Fandy Rachmawan', q: 'Salah satu tempat pengobatan alternatif yang sangat rekomended.' },
 ];
 
 const faqs = [
-  { q: 'Berapa lama satu sesi?', a: 'Biasanya 60–90 menit, tergantung keluhan dan kondisi Anda.' },
-  { q: 'Apakah harus booking dulu?', a: `Ya. Booking lewat WhatsApp ${site.whatsappDisplay} supaya jadwal terapis bisa disiapkan.` },
-  { q: 'Berapa biayanya?', a: 'Biaya menyesuaikan jenis terapi. Tanyakan langsung lewat WhatsApp sebelum datang.' },
-  { q: 'Siapa saja yang bisa terapi di sini?', a: 'Masyarakat umum: atlet, pekerja kantoran, ibu rumah tangga, sampai orang tua.' },
-  { q: 'Saya baru cedera, langsung ke sini?', a: 'Ceritakan dulu keluhannya lewat WhatsApp. Untuk cedera berat, bengkak hebat, atau curiga patah tulang, periksakan ke dokter terlebih dahulu.' },
+  { q: 'Apakah pijat di JM Sport Therapy aman untuk syaraf terjepit (HNP)?', a: 'Ya, terapi kami dilakukan oleh pakar anatomi berpengalaman. Kondisi Anda diperiksa terlebih dahulu, lalu ditangani dengan aman, bukan asal pijat.' },
+  { q: 'Berapa lama durasi satu sesi terapi?', a: 'Durasi terapi disesuaikan dengan tingkat keparahan cedera atau keluhan klien, biasanya 60–90 menit.' },
+  { q: 'Apakah melayani orang biasa atau hanya atlet?', a: 'Kami melayani semua kalangan! Mulai dari atlet profesional, pekerja kantoran, hingga ibu rumah tangga.' },
 ];
 
 const jsonld = {
@@ -41,9 +41,10 @@ const jsonld = {
   telephone: '+62 851-1350-9029',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Jl. Raya Aquamarin H22-23, Kotabaru',
+    streetAddress: 'Jl. Raya Aquamarin No.H22-23, Paras, Mulung',
     addressLocality: 'Driyorejo',
     addressRegion: 'Jawa Timur',
+    postalCode: '61177',
     addressCountry: 'ID',
   },
   openingHoursSpecification: [{
@@ -55,14 +56,14 @@ const jsonld = {
   sameAs: [site.instagram, site.youtube],
 };
 ---
-<Base title="JM Sport Therapy · Sport massage & terapi cedera di Gresik" path="/" jsonld={jsonld}>
+<Base title="JM Sport Therapy · Pijat cedera olahraga & sport massage di Gresik" path="/" jsonld={jsonld}>
 
   <section class="hero on-blue">
     <div class="hgrid">
       <div class="htxt">
-        <p class="loc">Sport massage &amp; terapi cedera · Driyorejo, Gresik</p>
-        <h1>Pulih dari cedera. <span>Kembali bergerak.</span></h1>
-        <p class="sub">Untuk atlet, pekerja aktif, dan siapa saja yang ingin bergerak tanpa pegal dan nyeri.</p>
+        <p class="loc">JM Sport Therapy · Driyorejo, Gresik</p>
+        <h1>Pijat Cedera Olahraga &amp; Sport Massage <span>Profesional di Gresik</span></h1>
+        <p class="sub">Pulihkan cedera lebih cepat! Jangan biarkan nyeri otot, keseleo, atau syaraf terjepit membatasi aktivitas Anda. Ditangani pakar anatomi, dosen olahraga UNESA, dengan terapi yang aman dan fokus pada hasil.</p>
         <div class="row">
           <a class="btn btn-lime" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Booking via WhatsApp</a>
           <a class="btn btn-ghost" href="#layanan">Lihat layanan</a>
@@ -74,9 +75,9 @@ const jsonld = {
 
   <section class="info" aria-label="Info singkat">
     <dl class="w ibar">
+      <div><dt>Lokasi</dt><dd>Driyorejo, Gresik</dd></div>
       <div><dt>Jam buka</dt><dd>Senin–Jumat, 15.00–20.00</dd></div>
-      <div><dt>Durasi sesi</dt><dd>60–90 menit</dd></div>
-      <div><dt>Booking</dt><dd><a href={waLink()} target="_blank" rel="noopener">WA {site.whatsappDisplay}</a></dd></div>
+      <div><dt>Fokus</dt><dd>Cedera &amp; recovery olahraga</dd></div>
     </dl>
   </section>
 
@@ -85,9 +86,9 @@ const jsonld = {
       <div class="shead">
         <div>
           <span class="eyebrow">Layanan</span>
-          <h2>Terapi sesuai keluhan Anda</h2>
+          <h2>Layanan kami</h2>
         </div>
-        <p class="lead">Setiap sesi dimulai dengan pemeriksaan, lalu terapis memilih teknik yang paling cocok untuk kondisi Anda.</p>
+        <p class="lead">Terapi untuk cedera olahraga, pemulihan otot, sampai pegal karena rutinitas harian.</p>
       </div>
       <ol class="svc">
         {services.map((s, i) => (
@@ -101,68 +102,63 @@ const jsonld = {
     </div>
   </section>
 
-  <section class="sec soft">
+  <section class="sec on-blue why-sec" id="kenapa">
     <div class="w">
       <div class="shead">
         <div>
-          <span class="eyebrow">Untuk siapa</span>
-          <h2>Bukan hanya untuk atlet</h2>
+          <span class="eyebrow lime">Kenapa kami</span>
+          <h2>Mengapa pilih JM Sport Therapy?</h2>
         </div>
-        <p class="lead">Siapa pun yang tubuhnya dipakai bergerak setiap hari bisa merasakan manfaatnya.</p>
+        <p class="lead">Pendekatan terapi yang personal dan profesional untuk klien umum maupun atlet, dari Driyorejo hingga Surabaya.</p>
       </div>
-      <div class="who">
-        {who.map((w) => (
-          <article>
-            <img src={w.img} alt={w.alt} loading="lazy" width="600" height="400" />
-            <h3>{w.t}</h3>
-            <p>{w.d}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="sec on-blue steps-sec" id="cara-kerja">
-    <div class="w">
-      <span class="eyebrow lime">Cara kerja</span>
-      <h2>Tiga langkah, mulai dari chat</h2>
-      <ol class="steps">
-        {steps.map((s, i) => <li><span class="n">{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      <ol class="why">
+        {why.map((w, i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{w.t}</h3><p>{w.d}</p></li>)}
       </ol>
-      <a class="btn btn-lime" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Mulai chat sekarang</a>
+      <a class="btn btn-lime" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Konsultasi via WhatsApp</a>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="w wgrid">
-      <img src="/img/help.webp" alt="Terapis membantu pemain sepak bola meregangkan kaki" loading="lazy" width="1000" height="665" />
+  <section class="sec" id="testimoni">
+    <div class="w tgrid">
+      <div class="score">
+        <span class="eyebrow">Testimoni klien</span>
+        <p class="big">4.5<span>/5</span></p>
+        <p class="lead">Dari 75+ ulasan klien yang puas di Google.</p>
+        <a class="btn btn-line" href={site.mapsUrl} target="_blank" rel="noopener">Baca semua ulasan</a>
+      </div>
+      <ul class="rev">
+        {reviews.map((r) => <li><blockquote>“{r.q}”</blockquote><p>{r.n} · Ulasan Google</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec soft" id="faq">
+    <div class="w fgrid">
       <div>
-        <span class="eyebrow">Kenapa JM Sport Therapy</span>
-        <h2>Ditangani dengan ilmu keolahragaan</h2>
-        <ul class="ticks">
-          <li>Terapis berlatar pendidikan dan pengajaran ilmu keolahragaan.</li>
-          <li>Program terapi disesuaikan dengan keluhan dan aktivitas Anda.</li>
-          <li>Lokasi di Driyorejo, mudah dijangkau dari Gresik dan Surabaya barat.</li>
-        </ul>
-        <a class="btn btn-line" href={site.mapsUrl} target="_blank" rel="noopener">Baca ulasan di Google Maps</a>
+        <span class="eyebrow">FAQ</span>
+        <h2>Pertanyaan seputar terapi pijat</h2>
+      </div>
+      <div class="faq">
+        {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
       </div>
     </div>
   </section>
 
-  <section class="sec soft" id="lokasi">
+  <section class="sec" id="lokasi">
     <div class="w lgrid">
       <div>
         <span class="eyebrow">Lokasi &amp; jam buka</span>
-        <h2>Datang ke klinik kami</h2>
+        <h2>Kunjungi kami</h2>
         <p class="addr">{site.address}</p>
         <table class="hrs">
           <tbody>
             {site.hours.map((h) => <tr><th scope="row">{h.days}</th><td>{h.time}</td></tr>)}
+            <tr><th scope="row">WhatsApp</th><td>{site.whatsappDisplay}</td></tr>
           </tbody>
         </table>
         <div class="row">
-          <a class="btn btn-blue" href={site.mapsUrl} target="_blank" rel="noopener">Buka petunjuk arah</a>
-          <a class="btn btn-line" href={waLink()} target="_blank" rel="noopener"><WaIcon /> {site.whatsappDisplay}</a>
+          <a class="btn btn-blue" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Hubungi kami sekarang</a>
+          <a class="btn btn-line" href={site.mapsUrl} target="_blank" rel="noopener">Buka di Google Maps</a>
         </div>
       </div>
       <iframe
@@ -173,21 +169,9 @@ const jsonld = {
     </div>
   </section>
 
-  <section class="sec" id="faq">
-    <div class="w fgrid">
-      <div>
-        <span class="eyebrow">FAQ</span>
-        <h2>Pertanyaan yang sering ditanyakan</h2>
-      </div>
-      <div class="faq">
-        {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
-      </div>
-    </div>
-  </section>
-
   <section class="final">
     <div class="w fin">
-      <h2>Siap kembali bergerak?</h2>
+      <h2>Pulihkan cedera lebih cepat.</h2>
       <div>
         <p>Chat dulu, ceritakan keluhan Anda. Terapis kami bantu atur jadwalnya.</p>
         <a class="btn btn-ink" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Booking via WhatsApp</a>
@@ -205,7 +189,7 @@ const jsonld = {
   .hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(640px,calc(100svh - 72px))}
   .htxt{padding:clamp(48px,7vw,96px) clamp(24px,4vw,56px) clamp(48px,6vw,80px) calc(max((100vw - 1200px)/2, 0px) + max(5vw,16px));display:flex;flex-direction:column;justify-content:center}
   .loc{font-size:15px;font-weight:500;color:#D5DDFF;margin-bottom:24px}
-  h1{font-size:clamp(46px,6.8vw,92px);font-weight:800;line-height:.96;letter-spacing:-.035em;margin-bottom:26px}
+  h1{font-size:clamp(40px,5.4vw,76px);font-weight:800;line-height:1;letter-spacing:-.035em;margin-bottom:26px}
   h1 span{display:block;color:var(--lime)}
   .sub{font-size:clamp(18px,1.6vw,21px);color:#E2E8FF;max-width:30em;margin-bottom:34px}
   .row{display:flex;flex-wrap:wrap;gap:12px}
@@ -261,6 +245,27 @@ const jsonld = {
   .ticks li{padding:16px 0 16px 34px;position:relative;font-size:18px;border-bottom:1px solid var(--line)}
   .ticks li::before{content:"";position:absolute;left:0;top:21px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6' fill='none' stroke='%23234DF1' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
   @media (max-width:860px){.wgrid{grid-template-columns:minmax(0,1fr)}.wgrid img{aspect-ratio:16/10}}
+
+  .why-sec h2{color:#fff}
+  .why-sec .lead{color:#E2E8FF}
+  .why{list-style:none;padding:0;margin:0 0 48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.3)}
+  .why li{padding:28px 24px 8px 0}
+  .why li+li{padding-left:24px;border-left:1px solid rgba(255,255,255,.3)}
+  .why h3{font-size:22px;margin-bottom:8px}
+  .why p{color:#E2E8FF;margin:0}
+  .why .n{font-size:clamp(40px,4vw,56px)}
+  @media (max-width:960px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}.why li:nth-child(3){padding-left:0;border-left:0}.why li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.3)}}
+  @media (max-width:600px){.why{grid-template-columns:minmax(0,1fr)}.why li,.why li+li{padding:24px 0;border-left:0}.why li+li{border-top:1px solid rgba(255,255,255,.3)}}
+
+  .tgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+  .big{font:800 clamp(80px,10vw,140px)/.9 var(--head);letter-spacing:-.05em;color:var(--blue);margin:0 0 16px}
+  .big span{font-size:.4em;color:var(--ink);letter-spacing:-.02em}
+  .score .lead{margin-bottom:28px}
+  .rev{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+  .rev li{padding:28px 0;border-bottom:1px solid var(--line)}
+  .rev blockquote{margin:0 0 12px;font:700 clamp(20px,2vw,24px)/1.3 var(--head);letter-spacing:-.015em}
+  .rev p{margin:0;color:var(--mute);font-size:15px}
+  @media (max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
 
   .lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:stretch}
   .addr{font-size:19px;max-width:30ch}

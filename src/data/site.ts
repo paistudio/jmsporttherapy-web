@@ -7,7 +7,7 @@ export const site = {
   whatsapp: '6285113509029',
   whatsappDisplay: '0851-1350-9029',
   whatsappText: 'Halo JM Sport Therapy, saya ingin booking sesi terapi.',
-  address: 'Jl. Raya Aquamarin H22-23, Kotabaru, Driyorejo, Gresik, Jawa Timur',
+  address: 'Jl. Raya Aquamarin No.H22-23, Paras, Mulung, Kec. Driyorejo, Kabupaten Gresik, Jawa Timur 61177',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Jl.+Raya+Aquamarin+H22-23+Driyorejo+Gresik',
   hours: [
