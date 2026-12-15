@@ -6,17 +6,17 @@ import { site, waLink } from '../data/site';
 // Copy follows the current jmsportmassage.com (Dec 2026). Hours and WhatsApp
 // use the client-confirmed values in site.ts, not the old site's.
 const services = [
-  { t: 'Terapi Cedera Olahraga', d: 'Penanganan khusus untuk sprain, strain, dan nyeri otot akibat aktivitas fisik.' },
-  { t: 'Sport Massage & Recovery', d: 'Mempercepat pemulihan otot setelah aktivitas berat dan membantu meningkatkan performa.' },
-  { t: 'Pijat Relaksasi & Capek', d: 'Mengurangi ketegangan dari rutinitas harian dan membantu tubuh lebih rileks.' },
-  { t: 'Terapi Tulang & Sendi', d: 'Optimasi fungsi gerak tubuh dan penanganan keluhan sendi yang sering terjadi.' },
+  { img: '/img/legexam.webp', t: 'Terapi Cedera Olahraga', d: 'Penanganan khusus untuk sprain, strain, dan nyeri otot akibat aktivitas fisik.' },
+  { img: '/img/calf.webp', t: 'Sport Massage & Recovery', d: 'Mempercepat pemulihan otot setelah aktivitas berat dan membantu meningkatkan performa.' },
+  { img: '/img/back2.webp', t: 'Pijat Relaksasi & Capek', d: 'Mengurangi ketegangan dari rutinitas harian dan membantu tubuh lebih rileks.' },
+  { img: '/img/knee2.webp', t: 'Terapi Tulang & Sendi', d: 'Optimasi fungsi gerak tubuh dan penanganan keluhan sendi yang sering terjadi.' },
 ];
 
 const why = [
-  { t: 'Ahli Berpengalaman', d: 'Tim terapis profesional dengan pengalaman bertahun-tahun dalam penanganan cedera dan terapi.' },
-  { t: 'Lokasi Strategis', d: 'Terletak di pusat Driyorejo, Gresik dengan parkir luas dan akses mudah dari berbagai area.' },
-  { t: 'Harga Terjangkau', d: 'Layanan berkualitas dengan nilai yang kompetitif, fokus pada hasil tanpa mengorbankan kenyamanan.' },
-  { t: 'Penanganan Personal', d: 'Setiap klien mendapatkan program terapi yang disesuaikan dengan keluhan, target, dan kondisi tubuh.' },
+  { i: 'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm-3.5-1L7 22l5-3 5 3-1.5-8', t: 'Ahli Berpengalaman', d: 'Tim terapis profesional dengan pengalaman bertahun-tahun dalam penanganan cedera dan terapi.' },
+  { i: 'M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z', t: 'Lokasi Strategis', d: 'Terletak di pusat Driyorejo, Gresik dengan parkir luas dan akses mudah dari berbagai area.' },
+  { i: 'M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8ZM7.5 7.5h.01', t: 'Harga Terjangkau', d: 'Layanan berkualitas dengan nilai yang kompetitif, fokus pada hasil tanpa mengorbankan kenyamanan.' },
+  { i: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-5a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0-3.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Z', t: 'Penanganan Personal', d: 'Setiap klien mendapatkan program terapi yang disesuaikan dengan keluhan, target, dan kondisi tubuh.' },
 ];
 
 // Real Google reviews as quoted on jmsportmassage.com.
@@ -86,62 +86,84 @@ const jsonld = {
 
   <div class="sep" aria-hidden="true"><i></i><i></i><i></i></div>
 
-  <section class="col" id="layanan">
-    <p class="kick"><em>Layanan kami.</em><br />Terapi untuk cedera, pemulihan, dan pegal harian.</p>
+  <section class="col wide" id="layanan">
+    <span class="eb">Layanan kami</span>
+    <h2>Terapi untuk cedera, pemulihan, dan pegal harian</h2>
     <ul class="tiles">
       {services.map((s, i) => (
         <li>
-          <span class="tno">{String(i + 1).padStart(2, '0')}</span>
-          <h3>{s.t}</h3>
-          <p>{s.d}</p>
+          <img src={s.img} alt="" loading="lazy" width="600" height="400" />
+          <div class="tb">
+            <span class="tno">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
         </li>
       ))}
     </ul>
-    <p class="after">Setiap sesi dimulai dengan pemeriksaan.</p>
+    <p class="after"><span class="chk" aria-hidden="true"></span>Setiap sesi dimulai dengan pemeriksaan.</p>
   </section>
 
   <section class="band" id="kenapa">
-    <div class="col">
-      <p class="kick on"><em>Mengapa pilih JM Sport Therapy?</em></p>
+    <div class="ring" aria-hidden="true"></div>
+    <div class="col wide">
+      <span class="eb on">Kenapa kami</span>
+      <h2 class="on">Mengapa pilih JM Sport Therapy?</h2>
       <p class="txt on">Pendekatan terapi yang personal dan profesional untuk klien umum maupun atlet, dari Driyorejo hingga Surabaya.</p>
       <ul class="why">
-        {why.map((w) => <li><h3>{w.t}</h3><p>{w.d}</p></li>)}
+        {why.map((w) => (
+          <li>
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={w.i} /></svg></span>
+            <h3>{w.t}</h3>
+            <p>{w.d}</p>
+          </li>
+        ))}
       </ul>
       <a class="btn btn-lime" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Konsultasi via WhatsApp</a>
     </div>
   </section>
 
-  <section class="col" id="testimoni">
-    <p class="txt"><em>Kata klien kami.</em><span class="dot" aria-hidden="true"></span>Ulasan asli dari Google Maps.</p>
+  <section class="col wide" id="testimoni">
+    <span class="eb">Kata klien kami</span>
+    <h2>Ulasan asli dari Google Maps</h2>
     <ul class="rev">
-      {reviews.map((r) => <li><blockquote>“{r.q}”</blockquote><p>{r.n}</p></li>)}
+      {reviews.map((r) => (
+        <li>
+          <span class="qm" aria-hidden="true">“</span>
+          <blockquote>{r.q}</blockquote>
+          <div class="who"><span class="av" aria-hidden="true">{r.n.charAt(0)}</span><span><b>{r.n}</b><small>Ulasan Google</small></span></div>
+        </li>
+      ))}
     </ul>
-    <a class="more" href={site.mapsUrl} target="_blank" rel="noopener">Baca ulasan lain di Google Maps</a>
+    <a class="more" href={site.mapsUrl} target="_blank" rel="noopener">Baca ulasan lain di Google Maps →</a>
   </section>
 
-  <div class="sep" aria-hidden="true"><i></i><i></i><i></i></div>
-
   <section class="col" id="faq">
-    <p class="kick"><em>Pertanyaan seputar terapi pijat.</em></p>
+    <span class="eb">FAQ</span>
+    <h2>Pertanyaan seputar terapi pijat</h2>
     <div class="faq">
       {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div>
   </section>
 
-  <div class="sep" aria-hidden="true"><i></i><i></i><i></i></div>
-
-  <section class="col" id="lokasi">
-    <p class="kick"><em>Kunjungi kami.</em></p>
-    <p class="addr">{site.address}</p>
-    <table class="hrs">
-      <tbody>
-        {site.hours.map((h) => <tr><th scope="row">{h.days}</th><td>{h.time}</td></tr>)}
-        <tr><th scope="row">WhatsApp</th><td>{site.whatsappDisplay}</td></tr>
-      </tbody>
-    </table>
-    <div class="row c">
-      <a class="btn btn-blue" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Hubungi kami sekarang</a>
-      <a class="btn btn-line" href={site.mapsUrl} target="_blank" rel="noopener">Buka di Google Maps</a>
+  <section class="col wide" id="lokasi">
+    <div class="loc-card">
+      <img src="/img/help.webp" alt="Terapis membantu pemain sepak bola meregangkan kaki" loading="lazy" width="1000" height="665" />
+      <div class="lc">
+        <span class="eb">Kunjungi kami</span>
+        <h2>Datang ke klinik di Driyorejo</h2>
+        <p class="addr">{site.address}</p>
+        <table class="hrs">
+          <tbody>
+            {site.hours.map((h) => <tr><th scope="row">{h.days}</th><td>{h.time}</td></tr>)}
+            <tr><th scope="row">WhatsApp</th><td>{site.whatsappDisplay}</td></tr>
+          </tbody>
+        </table>
+        <div class="row">
+          <a class="btn btn-blue" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Hubungi kami sekarang</a>
+          <a class="btn btn-line" href={site.mapsUrl} target="_blank" rel="noopener">Buka di Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </Base>
@@ -172,7 +194,7 @@ const jsonld = {
   .facts div{padding:18px 8px}
   .facts div+div{border-left:1px solid var(--line)}
   .facts dt{font-size:13px;color:var(--mute);margin-bottom:4px}
-  .facts dd{margin:0;font:600 16px var(--head)}
+  .facts dd{margin:0;font:600 15px var(--head)}
   @media (max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}.facts div+div{border-left:0;border-top:1px solid var(--line)}}
 
   .sep{display:flex;justify-content:center;gap:8px}
@@ -198,9 +220,7 @@ const jsonld = {
   @media (max-width:560px){.why{grid-template-columns:minmax(0,1fr)}}
 
   .rev{list-style:none;margin:0;padding:0;text-align:left}
-  .rev li{padding:22px 0;border-bottom:1px solid var(--line)}
-  .rev blockquote{margin:0 0 8px;font-size:18px;line-height:1.5}
-  .rev p{margin:0;color:var(--mute);font-size:14px}
+  .rev blockquote{font-size:17px;line-height:1.5;text-align:left}
   .more{display:inline-block;margin-top:24px;color:var(--blue);font-weight:500;text-underline-offset:3px}
 
   .faq{text-align:left}
@@ -216,4 +236,38 @@ const jsonld = {
   .hrs{border-collapse:collapse;margin:0 auto 28px;width:min(100%,360px);text-align:left}
   .hrs th,.hrs td{padding:12px 0;border-bottom:1px solid var(--line);font-weight:400}
   .hrs td{text-align:right;font-weight:600}
+
+  .col.wide{max-width:960px}
+  .eb{display:inline-block;font-size:14px;font-weight:600;color:var(--blue);background:var(--blue-50);padding:6px 14px;border-radius:99px;margin-bottom:16px}
+  .eb.on{background:rgba(255,255,255,.14);color:var(--lime)}
+  .col h2{font-size:clamp(30px,3.6vw,44px);font-weight:600;letter-spacing:-.025em;line-height:1.1;margin:0 auto 40px;max-width:18em}
+  .band h2{margin-bottom:16px}
+  h2.on{color:#fff}
+  .tiles li{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .tiles img{width:100%;aspect-ratio:16/10;height:auto;object-fit:cover}
+  .tb{padding:22px 24px 26px}
+  .tno{margin-bottom:10px}
+  .chk{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23F3FD2B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat;vertical-align:-4px;margin-right:10px}
+  .band{position:relative;overflow:hidden}
+  .ring{position:absolute;left:50%;top:50%;width:min(1100px,140vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 0 0 120px rgba(255,255,255,.03);pointer-events:none}
+  .band .col{position:relative}
+  .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--lime);color:var(--ink);margin-bottom:18px}
+  .why h3{color:#fff}
+  .rev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .rev li{border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;background:#fff}
+  .qm{font:700 56px/0.8 var(--head);color:var(--blue);height:28px}
+  .rev blockquote{flex:1;margin:12px 0 20px}
+  .who{display:flex;align-items:center;gap:12px}
+  .av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:var(--lime);font:700 17px var(--head);flex:none}
+  .who b{display:block;font-weight:600;font-size:15px}
+  .who small{color:var(--mute);font-size:13px}
+  @media (max-width:860px){.rev{grid-template-columns:minmax(0,1fr)}}
+  .loc-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:32px;overflow:hidden;text-align:left;background:var(--soft)}
+  .loc-card img{width:100%;height:100%;object-fit:cover;min-height:320px}
+  .lc{padding:clamp(28px,4vw,48px)}
+  .lc h2{margin:0 0 16px;font-size:clamp(28px,3vw,36px);max-width:none}
+  .lc .addr{margin:0 0 16px}
+  .lc .hrs{margin:0 0 24px;width:100%}
+  .lc .row{justify-content:flex-start}
+  @media (max-width:760px){.loc-card{grid-template-columns:minmax(0,1fr)}.loc-card img{min-height:0;aspect-ratio:16/10;height:auto}}
 </style>
