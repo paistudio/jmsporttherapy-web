@@ -17,8 +17,10 @@ export const site = {
   instagram: 'https://instagram.com/jmsporttherapy',
   instagramHandle: '@jmsporttherapy',
   youtube: 'https://www.youtube.com/@jmsportmassage',
-  // Instagram posts/reels shown in the "Dari Instagram" section. Paste full
-  // permalinks (https://www.instagram.com/p/... or /reel/...). Order = display order.
+  // Instagram section. Preferred: an automatic Behold feed (behold.so):
+  // connect @jmsporttherapy there, create a feed, paste its feed ID here.
+  // While it is empty, the posts listed in instagramPosts are embedded instead.
+  beholdFeedId: '',
   instagramPosts: [
     'https://www.instagram.com/reel/Dgck3zdTGRu/',
   ],

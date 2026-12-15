@@ -141,6 +141,9 @@ const jsonld = {
   <section class="col wide" id="instagram">
     <span class="eb">Dari Instagram</span>
     <h2>Tips dan cerita terapi dari klinik kami</h2>
+    {site.beholdFeedId ? (
+      <div class="igfeed"><behold-widget feed-id={site.beholdFeedId}></behold-widget></div>
+    ) : (
     <div class="ig" data-count={site.instagramPosts.length}>
       {site.instagramPosts.map((url) => (
         <blockquote class="instagram-media ig-card" data-instgrm-permalink={url} data-instgrm-version="14" data-instgrm-captioned>
@@ -151,12 +154,16 @@ const jsonld = {
         </blockquote>
       ))}
     </div>
+    )}
     <a class="btn btn-blue" href={site.instagram} target="_blank" rel="noopener">Ikuti {site.instagramHandle}</a>
     <script is:inline>
       (function(){
         var el=document.getElementById('instagram'); if(!el) return;
         function load(){ if(window.__igLoaded) return; window.__igLoaded=1;
-          var s=document.createElement('script'); s.async=true; s.src='https://www.instagram.com/embed.js'; document.body.appendChild(s); }
+          var s=document.createElement('script');
+          if(el.querySelector('behold-widget')){ s.type='module'; s.src='https://w.behold.so/widget.js'; }
+          else { s.async=true; s.src='https://www.instagram.com/embed.js'; }
+          document.head.appendChild(s); }
         if('IntersectionObserver' in window){
           var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ load(); io.disconnect(); } },{rootMargin:'400px'}); io.observe(el);
         } else load();
@@ -297,6 +304,7 @@ const jsonld = {
   .lc .row{justify-content:flex-start}
   @media (max-width:760px){.loc-card{grid-template-columns:minmax(0,1fr)}.loc-card img{min-height:0;aspect-ratio:16/10;height:auto}}
 
+  .igfeed{margin-bottom:36px;text-align:left}
   .ig{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:36px}
   .ig .instagram-media{flex:1 1 300px;max-width:326px !important;min-width:0 !important;margin:0 !important}
   .ig-card{border:1px solid var(--line);border-radius:24px;background:var(--soft);aspect-ratio:4/5;display:flex}
