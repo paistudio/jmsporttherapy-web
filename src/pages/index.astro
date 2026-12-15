@@ -58,265 +58,170 @@ const jsonld = {
 ---
 <Base title="JM Sport Therapy · Pijat cedera olahraga & sport massage di Gresik" path="/" jsonld={jsonld}>
 
-  <section class="hero on-blue">
-    <div class="hgrid">
-      <div class="htxt">
-        <p class="loc">JM Sport Therapy · Driyorejo, Gresik</p>
-        <h1>Pijat Cedera Olahraga &amp; Sport Massage <span>Profesional di Gresik</span></h1>
-        <p class="sub">Pulihkan cedera lebih cepat! Jangan biarkan nyeri otot, keseleo, atau syaraf terjepit membatasi aktivitas Anda. Ditangani pakar anatomi, dosen olahraga UNESA, dengan terapi yang aman dan fokus pada hasil.</p>
-        <div class="row">
-          <a class="btn btn-lime" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Booking via WhatsApp</a>
-          <a class="btn btn-ghost" href="#layanan">Lihat layanan</a>
-        </div>
-      </div>
-      <div class="hvis">
-        <img class="mark" src="/logo/jmsport-icon-lime.svg" alt="" width="900" height="700" />
-        <video class="vid" src="/video/hero.mp4" poster="/video/hero-poster.jpg" width="540" height="960" autoplay muted loop playsinline controls preload="metadata" aria-label="Video terapi di klinik JM Sport Therapy"></video>
+  <section class="hero">
+    <div class="hin">
+      <img class="hmark" src="/logo/jmsport-icon-white.svg" alt="" width="900" height="700" fetchpriority="high" />
+      <p class="loc">Driyorejo, Gresik</p>
+      <h1>Pijat cedera olahraga &amp; sport massage profesional di Gresik</h1>
+      <div class="row">
+        <a class="btn btn-lime" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Booking via WhatsApp</a>
+        <a class="btn btn-ghost" href="#layanan">Lihat layanan</a>
       </div>
     </div>
   </section>
 
-  <section class="info" aria-label="Info singkat">
-    <dl class="w ibar">
-      <div><dt>Lokasi</dt><dd>Driyorejo, Gresik</dd></div>
+  <section class="col intro">
+    <p class="txt"><em>Pulihkan cedera lebih cepat.</em><span class="dot" aria-hidden="true"></span>Jangan biarkan nyeri otot, keseleo, atau syaraf terjepit membatasi aktivitas Anda. Terapi ditangani pakar anatomi, dosen olahraga UNESA, aman dan fokus pada hasil.</p>
+    <dl class="facts">
       <div><dt>Jam buka</dt><dd>Senin–Jumat, 15.00–20.00</dd></div>
-      <div><dt>Fokus</dt><dd>Cedera &amp; recovery olahraga</dd></div>
+      <div><dt>Durasi sesi</dt><dd>60–90 menit</dd></div>
+      <div><dt>Fokus</dt><dd>Cedera &amp; recovery</dd></div>
     </dl>
   </section>
 
-  <section class="sec" id="layanan">
-    <div class="w">
-      <div class="shead">
-        <div>
-          <span class="eyebrow">Layanan</span>
-          <h2>Layanan kami</h2>
-        </div>
-        <p class="lead">Terapi untuk cedera olahraga, pemulihan otot, sampai pegal karena rutinitas harian.</p>
-      </div>
-      <ol class="svc">
-        {services.map((s, i) => (
-          <li>
-            <span class="no">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{s.t}</h3>
-            <p>{s.d}</p>
-          </li>
-        ))}
-      </ol>
+  <div class="sep" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <section class="col vsec">
+    <p class="txt"><em>Lihat langsung di klinik.</em><span class="dot" aria-hidden="true"></span>Setiap keluhan diperiksa dulu, lalu ditangani dengan teknik yang sesuai kondisi Anda.</p>
+    <div class="vframe">
+      <video src="/video/hero.mp4" poster="/video/hero-poster.jpg" width="540" height="960" autoplay muted loop playsinline controls preload="metadata" aria-label="Video terapi di klinik JM Sport Therapy"></video>
     </div>
   </section>
 
-  <section class="sec on-blue why-sec" id="kenapa">
-    <img class="why-mark" src="/logo/jmsport-icon-lime.svg" alt="" width="900" height="700" />
-    <div class="w">
-      <div class="whead">
-        <span class="eyebrow lime">Kenapa kami</span>
-        <h2>Mengapa pilih JM Sport Therapy?</h2>
-        <p class="lead">Pendekatan terapi yang personal dan profesional untuk klien umum maupun atlet, dari Driyorejo hingga Surabaya.</p>
-      </div>
-      <ol class="why">
-        {why.map((w, i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{w.t}</h3><p>{w.d}</p></li>)}
-      </ol>
+  <div class="sep" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <section class="col" id="layanan">
+    <p class="kick"><em>Layanan kami.</em><br />Terapi untuk cedera, pemulihan, dan pegal harian.</p>
+    <ul class="tiles">
+      {services.map((s, i) => (
+        <li>
+          <span class="tno">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.t}</h3>
+          <p>{s.d}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="after">Setiap sesi dimulai dengan pemeriksaan.</p>
+  </section>
+
+  <section class="band" id="kenapa">
+    <div class="col">
+      <p class="kick on"><em>Mengapa pilih JM Sport Therapy?</em></p>
+      <p class="txt on">Pendekatan terapi yang personal dan profesional untuk klien umum maupun atlet, dari Driyorejo hingga Surabaya.</p>
+      <ul class="why">
+        {why.map((w) => <li><h3>{w.t}</h3><p>{w.d}</p></li>)}
+      </ul>
       <a class="btn btn-lime" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Konsultasi via WhatsApp</a>
     </div>
   </section>
 
-  <section class="sec" id="testimoni">
-    <div class="w tgrid">
-      <div class="score">
-        <span class="eyebrow">Testimoni klien</span>
-        <p class="big">4.5<span>/5</span></p>
-        <p class="lead">Dari 75+ ulasan klien yang puas di Google.</p>
-        <a class="btn btn-line" href={site.mapsUrl} target="_blank" rel="noopener">Baca semua ulasan</a>
-      </div>
-      <ul class="rev">
-        {reviews.map((r) => <li><blockquote>“{r.q}”</blockquote><p>{r.n} · Ulasan Google</p></li>)}
-      </ul>
+  <section class="col" id="testimoni">
+    <p class="txt"><em>Kata klien kami.</em><span class="dot" aria-hidden="true"></span>Ulasan asli dari Google Maps.</p>
+    <div class="score">
+      <p class="big">4.5<span>/5</span></p>
+      <p>Dari 75+ ulasan klien yang puas</p>
+      <a class="btn btn-lime sm" href={site.mapsUrl} target="_blank" rel="noopener">Baca semua ulasan</a>
+    </div>
+    <ul class="rev">
+      {reviews.map((r) => <li><blockquote>“{r.q}”</blockquote><p>{r.n}</p></li>)}
+    </ul>
+  </section>
+
+  <div class="sep" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <section class="col" id="faq">
+    <p class="kick"><em>Pertanyaan seputar terapi pijat.</em></p>
+    <div class="faq">
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div>
   </section>
 
-  <section class="sec soft" id="faq">
-    <div class="w fgrid">
-      <div>
-        <span class="eyebrow">FAQ</span>
-        <h2>Pertanyaan seputar terapi pijat</h2>
-      </div>
-      <div class="faq">
-        {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
-      </div>
+  <div class="sep" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <section class="col" id="lokasi">
+    <p class="kick"><em>Kunjungi kami.</em></p>
+    <p class="addr">{site.address}</p>
+    <table class="hrs">
+      <tbody>
+        {site.hours.map((h) => <tr><th scope="row">{h.days}</th><td>{h.time}</td></tr>)}
+        <tr><th scope="row">WhatsApp</th><td>{site.whatsappDisplay}</td></tr>
+      </tbody>
+    </table>
+    <div class="row c">
+      <a class="btn btn-blue" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Hubungi kami sekarang</a>
+      <a class="btn btn-line" href={site.mapsUrl} target="_blank" rel="noopener">Buka di Google Maps</a>
     </div>
   </section>
-
-  <section class="sec" id="lokasi">
-    <div class="w lgrid">
-      <div>
-        <span class="eyebrow">Lokasi &amp; jam buka</span>
-        <h2>Kunjungi kami</h2>
-        <p class="addr">{site.address}</p>
-        <table class="hrs">
-          <tbody>
-            {site.hours.map((h) => <tr><th scope="row">{h.days}</th><td>{h.time}</td></tr>)}
-            <tr><th scope="row">WhatsApp</th><td>{site.whatsappDisplay}</td></tr>
-          </tbody>
-        </table>
-        <div class="row">
-          <a class="btn btn-blue" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Hubungi kami sekarang</a>
-          <a class="btn btn-line" href={site.mapsUrl} target="_blank" rel="noopener">Buka di Google Maps</a>
-        </div>
-      </div>
-      <iframe
-        title="Peta lokasi JM Sport Therapy"
-        src="https://www.google.com/maps?q=Jl.+Raya+Aquamarin+H22-23+Driyorejo+Gresik&output=embed"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
-  </section>
-
-  <section class="final">
-    <img class="fin-mark" src="/logo/jmsport-icon-black.svg" alt="" width="900" height="700" />
-    <div class="w fin">
-      <h2>Pulihkan cedera lebih cepat.</h2>
-      <div>
-        <p>Chat dulu, ceritakan keluhan Anda. Terapis kami bantu atur jadwalnya.</p>
-        <a class="btn btn-ink" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Booking via WhatsApp</a>
-      </div>
-    </div>
-  </section>
-
-  <a class="mbar btn btn-lime" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Booking via WhatsApp</a>
 </Base>
 
 <style>
-  .on-blue{background:var(--blue);color:#fff}
+  .hero{background:linear-gradient(180deg,#1A3FE0 0%,var(--blue) 45%,#4A70F5 78%,#fff 100%);color:#fff;padding:120px 16px 160px;overflow:hidden}
+  .hin{max-width:760px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .hmark{width:min(400px,70vw);height:auto;margin-bottom:40px}
+  .loc{font-size:15px;color:#DCE4FF;margin-bottom:14px}
+  h1{font-size:clamp(32px,4.4vw,52px);font-weight:600;line-height:1.1;letter-spacing:-.025em;margin-bottom:32px;max-width:18em}
+  .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .row.c{justify-content:center}
+  .btn{border-radius:99px}
+  .sm{min-height:42px;font-size:15px;padding:0 18px}
 
-  /* Hero: blue block, oversized type, photo bleeds to the right edge */
-  .hero{position:relative;overflow:hidden}
-  .hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(720px,calc(100svh - 72px))}
-  .htxt{padding:clamp(48px,7vw,96px) clamp(24px,4vw,56px) clamp(48px,6vw,80px) calc(max((100vw - 1200px)/2, 0px) + max(5vw,16px));display:flex;flex-direction:column;justify-content:center}
-  .loc{font-size:15px;font-weight:500;color:#D5DDFF;margin-bottom:24px}
-  h1{font-size:clamp(40px,5.4vw,76px);font-weight:800;line-height:1;letter-spacing:-.035em;margin-bottom:26px}
-  h1 span{display:block;color:var(--lime)}
-  .sub{font-size:clamp(18px,1.6vw,21px);color:#E2E8FF;max-width:30em;margin-bottom:34px}
-  .row{display:flex;flex-wrap:wrap;gap:12px}
-  /* Brand supergraphic: full-colour lime icon on solid blue, never faded or recoloured */
-  .hvis{position:relative;display:flex;align-items:center;justify-content:center;padding:40px max(5vw,16px) 40px 0}
-  .mark{position:absolute;right:-12%;top:50%;translate:0 -50%;width:min(860px,72vw);height:auto;max-width:none;pointer-events:none}
-  .vid{position:relative;width:min(440px,100%);max-height:calc(100svh - 120px);aspect-ratio:9/16;height:auto;object-fit:cover;background:#000;border-radius:6px;box-shadow:0 2px 24px rgba(8,16,60,.28)}
-  @media (max-width:860px){
-    .hgrid{grid-template-columns:minmax(0,1fr);min-height:0}
-    .hvis{padding:8px 16px 56px;justify-content:center}
-    .mark{right:-30%;width:120vw;top:auto;bottom:-6%;translate:none}
-    .vid{width:100%;max-width:380px}
-  }
+  .col{max-width:640px;margin:0 auto;padding:clamp(56px,8vw,96px) 20px;text-align:center}
+  .txt{font-size:clamp(18px,1.6vw,20px);line-height:1.55;color:var(--ink);margin:0 0 36px}
+  .txt em,.kick em{font-style:normal;color:var(--mute)}
+  .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--blue);margin:0 10px 3px}
+  .kick{font-size:clamp(18px,1.6vw,20px);line-height:1.5;margin:0 0 36px}
+  .on,.on em{color:#fff}
+  .txt.on{color:#E2E8FF}
 
-  .info{border-bottom:1px solid var(--line)}
-  .ibar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
-  .ibar div{padding:22px 24px;border-left:1px solid var(--line);text-align:center}
-  .ibar div:first-child{border-left:0}
-  .ibar dt{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
-  .ibar dd{margin:0;font:700 18px var(--head)}
-  .ibar a{text-decoration:none;color:var(--blue)}
-  .ibar a:hover{text-decoration:underline}
-  @media (max-width:700px){.ibar{grid-template-columns:minmax(0,1fr)}.ibar div{border-left:0;border-top:1px solid var(--line);padding:16px 0}.ibar div:first-child{border-top:0}}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-top:1px solid var(--line)}
+  .facts div{padding:18px 8px}
+  .facts div+div{border-left:1px solid var(--line)}
+  .facts dt{font-size:13px;color:var(--mute);margin-bottom:4px}
+  .facts dd{margin:0;font:600 16px var(--head)}
+  @media (max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}.facts div+div{border-left:0;border-top:1px solid var(--line)}}
 
-  .shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:48px}
-  .shead h2{margin-bottom:0}
-  .shead .lead{margin:0}
-  @media (max-width:860px){.shead{grid-template-columns:minmax(0,1fr)}}
+  .sep{display:flex;justify-content:center;gap:8px}
+  .sep i{width:4px;height:4px;border-radius:50%;background:var(--line)}
 
-  /* Services: numbered index list with row dividers */
-  .svc{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-  .svc li{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
-  .no{font:800 15px var(--head);color:var(--blue)}
-  .svc h3{font-size:clamp(22px,2.2vw,28px);font-weight:700;letter-spacing:-.015em}
-  .svc p{margin:0;color:var(--mute)}
-  @media (max-width:860px){
-    .svc li{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"no t" "no d";gap:6px 12px;align-items:start;padding:22px 0}
-    .no{grid-area:no;padding-top:6px}.svc h3{grid-area:t}.svc p{grid-area:d}
-  }
+  .vframe{background:var(--blue);border-radius:40px;padding:14px;width:min(428px,100%);margin:0 auto}
+  .vframe video{display:block;width:100%;aspect-ratio:9/16;height:auto;object-fit:cover;border-radius:28px;background:#000}
 
-  .soft{background:var(--soft)}
-  .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-  .who img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:4px;margin-bottom:20px}
-  .who h3{font-size:22px;font-weight:700;padding-top:14px;border-top:3px solid var(--blue);margin-bottom:8px}
-  .who p{color:var(--mute);margin:0}
-  @media (max-width:860px){.who{grid-template-columns:minmax(0,1fr)}}
+  .tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
+  .tiles li{border:1px solid var(--line);border-radius:24px;padding:24px;background:#fff}
+  .tno{display:block;font:600 14px var(--head);color:var(--blue);margin-bottom:28px}
+  .tiles h3{font-size:19px;font-weight:600;margin-bottom:6px}
+  .tiles p{margin:0;color:var(--mute);font-size:15.5px}
+  .after{margin:32px 0 0;font-size:17px}
+  @media (max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
 
-  .steps-sec h2{color:#fff}
-  .eyebrow.lime{color:var(--lime)}
-  .steps{list-style:none;padding:0;margin:48px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.3)}
-  .steps li{padding:28px 28px 8px 0}
-  .steps li+li{padding-left:28px;border-left:1px solid rgba(255,255,255,.3)}
-  .n{display:block;font:800 clamp(56px,6vw,80px)/1 var(--head);color:var(--lime);margin-bottom:20px;letter-spacing:-.04em}
-  .steps h3{font-size:24px;margin-bottom:8px}
-  .steps p{color:#E2E8FF;margin:0}
-  @media (max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.steps li,.steps li+li{padding:24px 0;border-left:0}.steps li+li{border-top:1px solid rgba(255,255,255,.3)}}
+  .band{background:linear-gradient(180deg,#fff 0%,#4A70F5 14%,var(--blue) 30%,var(--blue) 70%,#4A70F5 86%,#fff 100%);padding-block:80px}
+  .why{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
+  .why li{background:#1E43D6;border-radius:24px;padding:24px;border:1px solid rgba(255,255,255,.18)}
+  .why h3{font-size:19px;font-weight:600;color:var(--lime);margin-bottom:8px}
+  .why p{margin:0;color:#E2E8FF;font-size:15.5px}
+  @media (max-width:560px){.why{grid-template-columns:minmax(0,1fr)}}
 
-  .wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-  .wgrid img{border-radius:4px;aspect-ratio:4/5;object-fit:cover;width:100%;height:auto}
-  .ticks{list-style:none;padding:0;margin:28px 0 32px;border-top:1px solid var(--line)}
-  .ticks li{padding:16px 0 16px 34px;position:relative;font-size:18px;border-bottom:1px solid var(--line)}
-  .ticks li::before{content:"";position:absolute;left:0;top:21px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6' fill='none' stroke='%23234DF1' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
-  @media (max-width:860px){.wgrid{grid-template-columns:minmax(0,1fr)}.wgrid img{aspect-ratio:16/10}}
+  .score{background:var(--blue);color:#fff;border-radius:28px;padding:36px 24px;margin-bottom:28px}
+  .score .big{color:var(--lime)}
+  .big{font:700 clamp(64px,8vw,88px)/1 var(--head);letter-spacing:-.04em;margin:0 0 8px;color:var(--lime)}
+  .big span{font-size:.4em;color:#fff}
+  .score p{color:#E2E8FF;margin-bottom:20px}
+  .rev{list-style:none;margin:0;padding:0;text-align:left}
+  .rev li{padding:22px 0;border-bottom:1px solid var(--line)}
+  .rev blockquote{margin:0 0 8px;font-size:18px;line-height:1.5}
+  .rev p{margin:0;color:var(--mute);font-size:14px}
 
-  .why-sec{position:relative;overflow:hidden}
-  .why-sec .w{position:relative}
-  .whead{max-width:620px;margin-bottom:48px}
-  .whead h2{margin-bottom:20px}
-  .why-mark{position:absolute;right:max(3vw,calc((100vw - 1200px)/2));top:clamp(40px,5vw,72px);width:min(360px,27vw);height:auto;pointer-events:none}
-  @media (max-width:860px){.why-mark{display:none}}
-  .why-sec h2{color:#fff}
-  .why-sec .lead{color:#E2E8FF}
-  .why{list-style:none;padding:0;margin:0 0 48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.3)}
-  .why li{padding:28px 24px 8px 0}
-  .why li+li{padding-left:24px;border-left:1px solid rgba(255,255,255,.3)}
-  .why h3{font-size:22px;margin-bottom:8px}
-  .why p{color:#E2E8FF;margin:0}
-  .why .n{font-size:clamp(40px,4vw,56px)}
-  @media (max-width:960px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}.why li:nth-child(3){padding-left:0;border-left:0}.why li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.3)}}
-  @media (max-width:600px){.why{grid-template-columns:minmax(0,1fr)}.why li,.why li+li{padding:24px 0;border-left:0}.why li+li{border-top:1px solid rgba(255,255,255,.3)}}
-
-  .tgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
-  .big{font:800 clamp(80px,10vw,140px)/.9 var(--head);letter-spacing:-.05em;color:var(--blue);margin:0 0 16px}
-  .big span{font-size:.4em;color:var(--ink);letter-spacing:-.02em}
-  .score .lead{margin-bottom:28px}
-  .rev{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-  .rev li{padding:28px 0;border-bottom:1px solid var(--line)}
-  .rev blockquote{margin:0 0 12px;font:700 clamp(20px,2vw,24px)/1.3 var(--head);letter-spacing:-.015em}
-  .rev p{margin:0;color:var(--mute);font-size:15px}
-  @media (max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
-
-  .lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:stretch}
-  .addr{font-size:19px;max-width:30ch}
-  .hrs{border-collapse:collapse;margin:20px 0 30px;width:min(100%,360px)}
-  .hrs th,.hrs td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
-  .hrs td{text-align:right;font-weight:600}
-  iframe{width:100%;min-height:400px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
-  @media (max-width:860px){.lgrid{grid-template-columns:minmax(0,1fr)}}
-
-  .fgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
-  .faq{border-top:2px solid var(--ink)}
+  .faq{text-align:left}
   .faq details{border-bottom:1px solid var(--line)}
-  .faq summary{cursor:pointer;list-style:none;padding:22px 48px 22px 0;font:700 19px var(--head);position:relative}
+  .faq summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-size:17px;font-weight:500;position:relative}
   .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";position:absolute;right:4px;top:50%;translate:0 -50%;color:var(--blue);font:400 28px/1 var(--body)}
+  .faq summary::after{content:"+";position:absolute;right:4px;top:50%;translate:0 -50%;color:var(--mute);font:300 24px/1 var(--body)}
   .faq details[open] summary::after{content:"\2013"}
   .faq summary:hover{color:var(--blue)}
-  .faq details p{padding:0 48px 22px 0;margin:0;color:var(--mute)}
-  @media (max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr);gap:20px}}
+  .faq details p{padding:0 40px 20px 0;margin:0;color:var(--mute)}
 
-  .final{background:var(--lime);padding-block:clamp(56px,8vw,104px);position:relative;overflow:hidden}
-  .final .w{position:relative}
-  .fin-mark{position:absolute;right:max(3vw,calc((100vw - 1200px)/2));top:50%;translate:0 -50%;width:min(440px,34vw);height:auto;pointer-events:none}
-  @media (max-width:760px){.fin-mark{position:static;translate:none;width:200px;margin:0 0 28px max(5vw,16px)}}
-  .fin{display:grid;gap:20px;max-width:calc(1200px - 0px)}
-  .fin>*{max-width:600px}
-  .fin h2{font-size:clamp(40px,6vw,80px);font-weight:800;letter-spacing:-.035em;line-height:.96}
-  .fin p{font-size:18px;max-width:34ch}
-
-  /* Mobile: persistent booking bar (functional, replaces hidden nav CTA reach) */
-  .mbar{display:none}
-  @media (max-width:860px){
-    .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;box-shadow:0 2px 12px rgba(14,19,48,.18)}
-    :global(body){padding-bottom:76px}
-  }
+  .addr{font-size:18px;max-width:28em;margin:0 auto 20px}
+  .hrs{border-collapse:collapse;margin:0 auto 28px;width:min(100%,360px);text-align:left}
+  .hrs th,.hrs td{padding:12px 0;border-bottom:1px solid var(--line);font-weight:400}
+  .hrs td{text-align:right;font-weight:600}
 </style>

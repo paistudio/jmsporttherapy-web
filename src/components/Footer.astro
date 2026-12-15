@@ -1,47 +1,31 @@
 ---
+import WaIcon from './WaIcon.astro';
 import { site, waLink } from '../data/site';
 const year = new Date().getFullYear();
 ---
-<footer class="ft on-blue">
-  <div class="w grid">
-    <div>
-      <img src="/logo/jmsport-horizontal-color-dark-bg.svg" alt="JM Sport Therapy" width="200" height="44" class="lg" />
-      <p class="tag">Sport massage dan terapi cedera olahraga di Driyorejo, Gresik.</p>
-    </div>
-    <div>
-      <h3>Kunjungi</h3>
-      <p>{site.address}</p>
-      <a href={site.mapsUrl} target="_blank" rel="noopener">Buka di Google Maps</a>
-    </div>
-    <div>
-      <h3>Jam buka</h3>
-      {site.hours.map((h) => <p class="hr"><span>{h.days}</span><span>{h.time}</span></p>)}
-    </div>
-    <div>
-      <h3>Hubungi</h3>
-      <p><a href={waLink()} target="_blank" rel="noopener">WhatsApp {site.whatsappDisplay}</a></p>
-      <p><a href={site.instagram} target="_blank" rel="noopener">Instagram {site.instagramHandle}</a></p>
-      <p><a href={site.youtube} target="_blank" rel="noopener">YouTube</a></p>
-    </div>
-  </div>
-  <div class="w giant" aria-hidden="true"><img src="/logo/jmsport-horizontal-color-dark-bg.svg" alt="" width="3240" height="700" loading="lazy" /></div>
-  <div class="w base">
-    <span>© {year} {site.name}</span>
-    <a href="/brand">Brand guideline</a>
+<footer class="ft">
+  <div class="box on-blue">
+    <img src="/logo/jmsport-vertical-color-dark-bg.svg" alt="JM Sport Therapy" width="2240" height="1790" class="lg" loading="lazy" />
+    <p class="tag">Pulihkan cedera lebih cepat.</p>
+    <a class="btn btn-lime" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Booking via WhatsApp</a>
+    <ul class="links">
+      <li><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href={site.youtube} target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href={site.mapsUrl} target="_blank" rel="noopener">Google Maps</a></li>
+      <li><a href="/brand">Brand guideline</a></li>
+    </ul>
+    <p class="meta">{site.address}<br />Senin–Jumat 15.00–20.00 · WA {site.whatsappDisplay}</p>
+    <p class="copy">© {year} {site.name}</p>
   </div>
 </footer>
 <style>
-  .ft{background:var(--blue);color:#fff;padding-top:64px}
-  .grid{display:grid;grid-template-columns:1.4fr 1.2fr 1fr 1fr;gap:36px}
-  .lg{height:44px;width:auto;margin-bottom:16px}
-  .tag{color:#dfe5ff;max-width:30ch}
-  h3{font-size:16px;font-weight:700;color:var(--lime);margin-bottom:12px}
-  p{color:#e7ecff;font-size:15.5px;margin:0 0 6px}
-  a{color:#fff;text-underline-offset:3px}
-  .hr{display:flex;justify-content:space-between;gap:12px;max-width:240px}
-  .giant{margin-top:72px}
-  .giant img{width:100%;height:auto}
-  .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.2);margin-top:40px;padding-block:22px;font-size:14px;color:#c9d3ff}
-  @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
-  @media (max-width:560px){.grid{grid-template-columns:1fr}}
+  .ft{padding:24px 16px 24px}
+  .box{max-width:960px;margin:0 auto;background:var(--blue);color:#fff;border-radius:40px;padding:72px 24px 40px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .lg{width:min(240px,60vw);height:auto;margin-bottom:24px}
+  .tag{font-size:19px;color:#E2E8FF;margin-bottom:24px}
+  .btn{border-radius:99px}
+  .links{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;padding:0;margin:36px 0 24px}
+  .links a{color:#fff;text-underline-offset:3px;font-size:15px}
+  .meta{color:#C9D3FF;font-size:14px;margin-bottom:20px;max-width:40em}
+  .copy{color:#C9D3FF;font-size:13px;margin:0}
 </style>

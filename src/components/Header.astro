@@ -10,23 +10,25 @@ const links = [
 ];
 ---
 <header class="hd">
-  <div class="w bar">
+  <div class="pill">
     <a href="/" class="logo" aria-label="JM Sport Therapy, beranda">
-      <img src="/logo/jmsport-horizontal-blue.svg" alt="JM Sport Therapy" width="148" height="32" />
+      <img src="/logo/jmsport-horizontal-blue.svg" alt="JM Sport Therapy" width="130" height="28" />
     </a>
     <nav aria-label="Menu utama">
       {links.map(([href, label]) => <a href={href}>{label}</a>)}
     </nav>
-    <a class="btn btn-blue cta" href={waLink()} target="_blank" rel="noopener"><WaIcon /> <span>Booking</span></a>
+    <a class="cta" href={waLink()} target="_blank" rel="noopener"><WaIcon /> <span>Booking</span></a>
   </div>
 </header>
 <style>
-  .hd{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;gap:28px;height:72px}
-  .logo img{height:32px;width:auto}
-  nav{display:flex;gap:28px;margin-left:auto}
-  nav a{text-decoration:none;font-weight:500;font-size:16px;padding:8px 0;color:var(--ink);border-bottom:2px solid transparent}
-  nav a:hover{border-bottom-color:var(--blue);color:var(--blue)}
-  .cta{min-height:44px;padding:0 18px;font-size:16px}
-  @media (max-width:860px){nav{display:none}.cta{margin-left:auto}}
+  .hd{position:sticky;top:12px;z-index:50;height:0;display:flex;justify-content:center;padding-inline:12px}
+  .pill{display:flex;align-items:center;gap:8px;height:56px;padding:0 6px 0 20px;background:#fff;border:1px solid var(--line);border-radius:99px;box-shadow:0 4px 20px rgba(14,19,48,.08);max-width:100%}
+  .logo{flex:none;margin-right:12px}
+  .logo img{height:26px;width:auto}
+  nav{display:flex;gap:2px}
+  nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:99px;color:var(--ink);white-space:nowrap}
+  nav a:hover{background:var(--blue-50);color:var(--blue)}
+  .cta{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:99px;background:var(--blue);color:#fff;font-weight:600;font-size:15px;text-decoration:none;flex:none;margin-left:6px}
+  .cta:hover{background:var(--blue-700)}
+  @media (max-width:900px){nav{display:none}.pill{width:100%;justify-content:space-between}}
 </style>
