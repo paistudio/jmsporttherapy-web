@@ -144,7 +144,7 @@ const jsonld = {
     {site.beholdFeedId ? (
       <div class="igfeed"><behold-widget feed-id={site.beholdFeedId}></behold-widget></div>
     ) : (
-    <div class="ig" data-count={site.instagramPosts.length}>
+    <div class="ig" data-count={site.instagramPosts.length}><div class="ig-track">
       {site.instagramPosts.map((url) => (
         <blockquote class="instagram-media ig-card" data-instgrm-permalink={url} data-instgrm-version="14" data-instgrm-captioned>
           <a href={url} target="_blank" rel="noopener">
@@ -153,12 +153,18 @@ const jsonld = {
           </a>
         </blockquote>
       ))}
-    </div>
+    </div></div>
     )}
     <a class="btn btn-blue" href={site.instagram} target="_blank" rel="noopener">Ikuti {site.instagramHandle}</a>
     <script is:inline>
       (function(){
         var el=document.getElementById('instagram'); if(!el) return;
+        // One row; if the row is wider than the screen, duplicate it and let it scroll.
+        var ig=el.querySelector('.ig'), tr=el.querySelector('.ig-track');
+        if(ig&&tr&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&tr.scrollWidth>ig.clientWidth+1){
+          Array.prototype.slice.call(tr.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.querySelectorAll('a').forEach(function(a){a.tabIndex=-1});tr.appendChild(k);});
+          tr.style.setProperty('--dur',(tr.children.length*6)+'s'); ig.classList.add('moving');
+        }
         function load(){ if(window.__igLoaded) return; window.__igLoaded=1;
           var s=document.createElement('script');
           if(el.querySelector('behold-widget')){ s.type='module'; s.src='https://w.behold.so/widget.js'; }
@@ -305,8 +311,14 @@ const jsonld = {
   @media (max-width:760px){.loc-card{grid-template-columns:minmax(0,1fr)}.loc-card img{min-height:0;aspect-ratio:16/10;height:auto}}
 
   .igfeed{margin-bottom:36px;text-align:left}
-  .ig{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:36px}
-  .ig .instagram-media{flex:1 1 300px;max-width:326px !important;min-width:0 !important;margin:0 !important}
+  .ig{width:100vw;margin:0 0 36px calc(50% - 50vw);overflow-x:auto;scrollbar-width:none}
+  .ig::-webkit-scrollbar{display:none}
+  .ig-track{display:flex;gap:16px;width:max-content;margin:0 auto;padding:0 20px}
+  .ig .instagram-media{flex:none;width:326px !important;max-width:326px !important;min-width:0 !important;margin:0 !important}
+  .ig.moving{overflow:hidden}
+  .ig.moving .ig-track{margin:0;animation:igscroll var(--dur,36s) linear infinite}
+  .ig.moving:hover .ig-track,.ig.moving:focus-within .ig-track{animation-play-state:paused}
+  @keyframes igscroll{to{transform:translateX(calc(-50% - 8px))}}
   .ig-card{border:1px solid var(--line);border-radius:24px;background:var(--soft);aspect-ratio:4/5;display:flex}
   .ig-card a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--blue);font-weight:500;text-decoration:none;padding:24px}
   .ig-logo{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--blue);color:#fff}
