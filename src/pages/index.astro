@@ -60,32 +60,28 @@ const jsonld = {
 
   <section class="hero">
     <div class="hin">
-      <img class="hmark" src="/logo/jmsport-icon-white.svg" alt="" width="900" height="700" fetchpriority="high" />
-      <p class="loc">Driyorejo, Gresik</p>
-      <h1>Pijat cedera olahraga &amp; sport massage profesional di Gresik</h1>
-      <div class="row">
-        <a class="btn btn-lime" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Booking via WhatsApp</a>
-        <a class="btn btn-ghost" href="#layanan">Lihat layanan</a>
+      <div class="htxt">
+        <p class="loc">Driyorejo, Gresik</p>
+        <h1>Pijat cedera olahraga &amp; sport massage profesional di Gresik</h1>
+        <p class="sub">Pulihkan cedera lebih cepat. Jangan biarkan nyeri otot, keseleo, atau syaraf terjepit membatasi aktivitas Anda.</p>
+        <div class="row">
+          <a class="btn btn-lime" href={waLink()} target="_blank" rel="noopener"><WaIcon /> Booking via WhatsApp</a>
+          <a class="btn btn-ghost" href="#layanan">Lihat layanan</a>
+        </div>
+      </div>
+      <div class="vframe">
+        <video src="/video/hero.mp4" poster="/video/hero-poster.jpg" width="540" height="960" autoplay muted loop playsinline controls preload="metadata" aria-label="Video terapi di klinik JM Sport Therapy"></video>
       </div>
     </div>
   </section>
 
   <section class="col intro">
-    <p class="txt"><em>Pulihkan cedera lebih cepat.</em><span class="dot" aria-hidden="true"></span>Jangan biarkan nyeri otot, keseleo, atau syaraf terjepit membatasi aktivitas Anda. Terapi ditangani pakar anatomi, dosen olahraga UNESA, aman dan fokus pada hasil.</p>
+    <p class="txt"><em>Ditangani pakar anatomi.</em><span class="dot" aria-hidden="true"></span>Terapis kami adalah dosen olahraga UNESA. Setiap terapi dilakukan dengan aman dan fokus pada hasil.</p>
     <dl class="facts">
       <div><dt>Jam buka</dt><dd>Senin–Jumat, 15.00–20.00</dd></div>
       <div><dt>Durasi sesi</dt><dd>60–90 menit</dd></div>
       <div><dt>Fokus</dt><dd>Cedera &amp; recovery</dd></div>
     </dl>
-  </section>
-
-  <div class="sep" aria-hidden="true"><i></i><i></i><i></i></div>
-
-  <section class="col vsec">
-    <p class="txt"><em>Lihat langsung di klinik.</em><span class="dot" aria-hidden="true"></span>Setiap keluhan diperiksa dulu, lalu ditangani dengan teknik yang sesuai kondisi Anda.</p>
-    <div class="vframe">
-      <video src="/video/hero.mp4" poster="/video/hero-poster.jpg" width="540" height="960" autoplay muted loop playsinline controls preload="metadata" aria-label="Video terapi di klinik JM Sport Therapy"></video>
-    </div>
   </section>
 
   <div class="sep" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -155,12 +151,15 @@ const jsonld = {
 </Base>
 
 <style>
-  .hero{background:linear-gradient(180deg,#1A3FE0 0%,var(--blue) 45%,#4A70F5 78%,#fff 100%);color:#fff;padding:120px 16px 160px;overflow:hidden}
-  .hin{max-width:760px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
-  .hmark{width:min(400px,70vw);height:auto;margin-bottom:40px}
+  .hero{background:linear-gradient(180deg,#1A3FE0 0%,var(--blue) 50%,#4A70F5 80%,#fff 100%);color:#fff;padding:120px max(5vw,20px) 140px;overflow:hidden}
+  .hin{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
+  .htxt{text-align:left}
+  .sub{font-size:clamp(17px,1.5vw,19px);color:#E2E8FF;max-width:32em;margin-bottom:32px}
+  @media (max-width:860px){.hin{grid-template-columns:minmax(0,1fr)}}
   .loc{font-size:15px;color:#DCE4FF;margin-bottom:14px}
-  h1{font-size:clamp(32px,4.4vw,52px);font-weight:600;line-height:1.1;letter-spacing:-.025em;margin-bottom:32px;max-width:18em}
-  .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  h1{font-size:clamp(34px,4.6vw,58px);font-weight:600;line-height:1.08;letter-spacing:-.025em;margin-bottom:20px;max-width:16em}
+  .row{display:flex;flex-wrap:wrap;gap:10px}
+  .row.c,.col .row{justify-content:center}
   .row.c{justify-content:center}
   .btn{border-radius:99px}
   .sm{min-height:42px;font-size:15px;padding:0 18px}
@@ -183,7 +182,8 @@ const jsonld = {
   .sep{display:flex;justify-content:center;gap:8px}
   .sep i{width:4px;height:4px;border-radius:50%;background:var(--line)}
 
-  .vframe{background:var(--blue);border-radius:40px;padding:14px;width:min(428px,100%);margin:0 auto}
+  .vframe{background:#1A3FE0;border:1px solid rgba(255,255,255,.22);border-radius:40px;padding:12px;width:min(400px,100%);justify-self:end}
+  @media (max-width:860px){.vframe{justify-self:center;width:min(320px,100%)}}
   .vframe video{display:block;width:100%;aspect-ratio:9/16;height:auto;object-fit:cover;border-radius:28px;background:#000}
 
   .tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
