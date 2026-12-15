@@ -138,6 +138,32 @@ const jsonld = {
     <a class="more" href={site.mapsUrl} target="_blank" rel="noopener">Baca ulasan lain di Google Maps →</a>
   </section>
 
+  <section class="col wide" id="instagram">
+    <span class="eb">Dari Instagram</span>
+    <h2>Tips dan cerita terapi dari klinik kami</h2>
+    <div class="ig" data-count={site.instagramPosts.length}>
+      {site.instagramPosts.map((url) => (
+        <blockquote class="instagram-media ig-card" data-instgrm-permalink={url} data-instgrm-version="14" data-instgrm-captioned>
+          <a href={url} target="_blank" rel="noopener">
+            <span class="ig-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <span>Lihat post ini di Instagram</span>
+          </a>
+        </blockquote>
+      ))}
+    </div>
+    <a class="btn btn-blue" href={site.instagram} target="_blank" rel="noopener">Ikuti {site.instagramHandle}</a>
+    <script is:inline>
+      (function(){
+        var el=document.getElementById('instagram'); if(!el) return;
+        function load(){ if(window.__igLoaded) return; window.__igLoaded=1;
+          var s=document.createElement('script'); s.async=true; s.src='https://www.instagram.com/embed.js'; document.body.appendChild(s); }
+        if('IntersectionObserver' in window){
+          var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ load(); io.disconnect(); } },{rootMargin:'400px'}); io.observe(el);
+        } else load();
+      })();
+    </script>
+  </section>
+
   <section class="col" id="faq">
     <span class="eb">FAQ</span>
     <h2>Pertanyaan seputar terapi pijat</h2>
@@ -270,4 +296,10 @@ const jsonld = {
   .lc .hrs{margin:0 0 24px;width:100%}
   .lc .row{justify-content:flex-start}
   @media (max-width:760px){.loc-card{grid-template-columns:minmax(0,1fr)}.loc-card img{min-height:0;aspect-ratio:16/10;height:auto}}
+
+  .ig{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:36px}
+  .ig .instagram-media{flex:1 1 300px;max-width:326px !important;min-width:0 !important;margin:0 !important}
+  .ig-card{border:1px solid var(--line);border-radius:24px;background:var(--soft);aspect-ratio:4/5;display:flex}
+  .ig-card a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--blue);font-weight:500;text-decoration:none;padding:24px}
+  .ig-logo{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--blue);color:#fff}
 </style>

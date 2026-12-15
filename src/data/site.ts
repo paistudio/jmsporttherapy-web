@@ -17,6 +17,11 @@ export const site = {
   instagram: 'https://instagram.com/jmsporttherapy',
   instagramHandle: '@jmsporttherapy',
   youtube: 'https://www.youtube.com/@jmsportmassage',
+  // Instagram posts/reels shown in the "Dari Instagram" section. Paste full
+  // permalinks (https://www.instagram.com/p/... or /reel/...). Order = display order.
+  instagramPosts: [
+    'https://www.instagram.com/reel/Dgck3zdTGRu/',
+  ],
 };
 
 export const waLink = (text = site.whatsappText) =>
