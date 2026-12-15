@@ -113,14 +113,10 @@ const jsonld = {
 
   <section class="col" id="testimoni">
     <p class="txt"><em>Kata klien kami.</em><span class="dot" aria-hidden="true"></span>Ulasan asli dari Google Maps.</p>
-    <div class="score">
-      <p class="big">4.5<span>/5</span></p>
-      <p>Dari 75+ ulasan klien yang puas</p>
-      <a class="btn btn-lime sm" href={site.mapsUrl} target="_blank" rel="noopener">Baca semua ulasan</a>
-    </div>
     <ul class="rev">
       {reviews.map((r) => <li><blockquote>“{r.q}”</blockquote><p>{r.n}</p></li>)}
     </ul>
+    <a class="more" href={site.mapsUrl} target="_blank" rel="noopener">Baca ulasan lain di Google Maps</a>
   </section>
 
   <div class="sep" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -201,15 +197,11 @@ const jsonld = {
   .why p{margin:0;color:#E2E8FF;font-size:15.5px}
   @media (max-width:560px){.why{grid-template-columns:minmax(0,1fr)}}
 
-  .score{background:var(--blue);color:#fff;border-radius:28px;padding:36px 24px;margin-bottom:28px}
-  .score .big{color:var(--lime)}
-  .big{font:700 clamp(64px,8vw,88px)/1 var(--head);letter-spacing:-.04em;margin:0 0 8px;color:var(--lime)}
-  .big span{font-size:.4em;color:#fff}
-  .score p{color:#E2E8FF;margin-bottom:20px}
   .rev{list-style:none;margin:0;padding:0;text-align:left}
   .rev li{padding:22px 0;border-bottom:1px solid var(--line)}
   .rev blockquote{margin:0 0 8px;font-size:18px;line-height:1.5}
   .rev p{margin:0;color:var(--mute);font-size:14px}
+  .more{display:inline-block;margin-top:24px;color:var(--blue);font-weight:500;text-underline-offset:3px}
 
   .faq{text-align:left}
   .faq details{border-bottom:1px solid var(--line)}
