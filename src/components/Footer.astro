@@ -1,0 +1,44 @@
+---
+import { site, waLink } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="ft on-blue">
+  <div class="w grid">
+    <div>
+      <img src="/logo/jmsport-horizontal-color-dark-bg.svg" alt="JM Sport Therapy" width="200" height="44" class="lg" />
+      <p class="tag">Sport massage dan terapi cedera olahraga di Driyorejo, Gresik.</p>
+    </div>
+    <div>
+      <h3>Kunjungi</h3>
+      <p>{site.address}</p>
+      <a href={site.mapsUrl} target="_blank" rel="noopener">Buka di Google Maps</a>
+    </div>
+    <div>
+      <h3>Jam buka</h3>
+      {site.hours.map((h) => <p class="hr"><span>{h.days}</span><span>{h.time}</span></p>)}
+    </div>
+    <div>
+      <h3>Hubungi</h3>
+      <p><a href={waLink()} target="_blank" rel="noopener">WhatsApp {site.whatsappDisplay}</a></p>
+      <p><a href={site.instagram} target="_blank" rel="noopener">Instagram {site.instagramHandle}</a></p>
+      <p><a href={site.youtube} target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+  <div class="w base">
+    <span>© {year} {site.name}</span>
+    <a href="/brand">Brand guideline</a>
+  </div>
+</footer>
+<style>
+  .ft{background:var(--blue);color:#fff;padding-top:64px}
+  .grid{display:grid;grid-template-columns:1.4fr 1.2fr 1fr 1fr;gap:36px}
+  .lg{height:44px;width:auto;margin-bottom:16px}
+  .tag{color:#dfe5ff;max-width:30ch}
+  h3{font-size:16px;font-weight:700;color:var(--lime);margin-bottom:12px}
+  p{color:#e7ecff;font-size:15.5px;margin:0 0 6px}
+  a{color:#fff;text-underline-offset:3px}
+  .hr{display:flex;justify-content:space-between;gap:12px;max-width:240px}
+  .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.2);margin-top:48px;padding-block:22px;font-size:14px;color:#c9d3ff}
+  @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.grid{grid-template-columns:1fr}}
+</style>

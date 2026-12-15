@@ -1,0 +1,31 @@
+---
+import WaIcon from './WaIcon.astro';
+import { waLink } from '../data/site';
+const links = [
+  ['/#layanan', 'Layanan'],
+  ['/#cara-kerja', 'Cara kerja'],
+  ['/#lokasi', 'Lokasi'],
+  ['/#faq', 'FAQ'],
+];
+---
+<header class="hd">
+  <div class="w bar">
+    <a href="/" class="logo" aria-label="JM Sport Therapy, beranda">
+      <img src="/logo/jmsport-horizontal-blue.svg" alt="JM Sport Therapy" width="148" height="32" />
+    </a>
+    <nav aria-label="Menu utama">
+      {links.map(([href, label]) => <a href={href}>{label}</a>)}
+    </nav>
+    <a class="btn btn-blue cta" href={waLink()} target="_blank" rel="noopener"><WaIcon /> <span>Booking</span></a>
+  </div>
+</header>
+<style>
+  .hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:28px;height:72px}
+  .logo img{height:32px;width:auto}
+  nav{display:flex;gap:6px;margin-left:auto}
+  nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 12px;border-radius:99px;color:var(--mute)}
+  nav a:hover{color:var(--blue);background:var(--blue-50)}
+  .cta{min-height:44px;padding:0 18px;font-size:16px}
+  @media (max-width:860px){nav{display:none}.cta{margin-left:auto}}
+</style>
