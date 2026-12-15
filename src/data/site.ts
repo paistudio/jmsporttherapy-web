@@ -22,7 +22,9 @@ export const site = {
   // While it is empty, the posts listed in instagramPosts are embedded instead.
   beholdFeedId: '',
   instagramPosts: [
-    'https://www.instagram.com/reel/Dgck3zdTGRu/',
+    'https://www.instagram.com/p/Dgt1bx9DaJN/',
+    'https://www.instagram.com/p/DgwXnQ4T7B7/',
+    'https://www.instagram.com/p/DB0dwV-y7Qq/',
   ],
 };
 
