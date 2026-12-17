@@ -1,0 +1,10 @@
+// Cloudflare deploy config. Static Astro site: `npm run build` writes ./dist,
+// Cloudflare serves it as static assets (works with Workers Builds / `wrangler deploy`).
+{
+  "name": "jmsporttherapy-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
