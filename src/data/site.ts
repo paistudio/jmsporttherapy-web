@@ -3,7 +3,7 @@ export const site = {
   name: 'JM Sport Therapy',
   url: 'https://jmsporttherapy.com',
   description:
-    'Sport massage dan terapi cedera olahraga di Driyorejo, Gresik. Booking sesi lewat WhatsApp.',
+    'Sport massage dan terapi cedera olahraga di Driyorejo, Gresik: keseleo, nyeri otot, saraf terjepit. Buka Senin–Jumat, booking lewat WhatsApp.',
   whatsapp: '6285113509029',
   whatsappDisplay: '0851-1350-9029',
   whatsappText: 'Halo JM Sport Therapy, saya ingin booking sesi terapi.',
@@ -21,10 +21,18 @@ export const site = {
   // connect @jmsporttherapy there, create a feed, paste its feed ID here.
   // While it is empty, the posts listed in instagramPosts are embedded instead.
   beholdFeedId: '',
+  // Use /p/ for feed posts and carousels (shown 4:5), /reel/ for reels (shown 9:16).
   instagramPosts: [
     'https://www.instagram.com/p/Dgt1bx9DaJN/',
-    'https://www.instagram.com/p/DgwXnQ4T7B7/',
-    'https://www.instagram.com/p/DB0dwV-y7Qq/',
+    'https://www.instagram.com/reel/DgwXnQ4T7B7/',
+    'https://www.instagram.com/reel/DB0dwV-y7Qq/',
+    'https://www.instagram.com/reel/DCrIyOQyRtK/',
+    'https://www.instagram.com/reel/DCTv-AOvRq4/',
+    'https://www.instagram.com/p/DhAPCbcDdpI/',
+    'https://www.instagram.com/reel/DByNbraymZP/',
+    'https://www.instagram.com/reel/CrF05zwBUPF/',
+    'https://www.instagram.com/reel/Cqr-4-qhYUN/',
+    'https://www.instagram.com/reel/CpcPU-uBycX/',
   ],
 };
 

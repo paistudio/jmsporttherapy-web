@@ -6,7 +6,7 @@ import { site, waLink } from '../data/site';
 // Copy follows the current jmsportmassage.com (Dec 2026). Hours and WhatsApp
 // use the client-confirmed values in site.ts, not the old site's.
 const services = [
-  { img: '/img/legexam.webp', t: 'Terapi Cedera Olahraga', d: 'Penanganan khusus untuk sprain, strain, dan nyeri otot akibat aktivitas fisik.' },
+  { img: '/img/legexam.webp', t: 'Terapi Cedera Olahraga', d: 'Penanganan keseleo atau terkilir (sprain), strain, dan nyeri otot akibat olahraga dan aktivitas fisik.' },
   { img: '/img/calf.webp', t: 'Sport Massage & Recovery', d: 'Mempercepat pemulihan otot setelah aktivitas berat dan membantu meningkatkan performa.' },
   { img: '/img/back2.webp', t: 'Pijat Relaksasi & Capek', d: 'Mengurangi ketegangan dari rutinitas harian dan membantu tubuh lebih rileks.' },
   { img: '/img/knee2.webp', t: 'Terapi Tulang & Sendi', d: 'Optimasi fungsi gerak tubuh dan penanganan keluhan sendi yang sering terjadi.' },
@@ -35,6 +35,12 @@ const faqs = [
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'HealthAndBeautyBusiness',
+  '@id': `${site.url}/#bisnis`,
+  description: site.description,
+  logo: new URL('/logo/jmsport-vertical-blue.png', site.url).href,
+  hasMap: site.mapsUrl,
+  areaServed: ['Driyorejo', 'Gresik', 'Surabaya'],
+  makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.t, description: s.d } })),
   name: site.name,
   url: site.url,
   image: new URL('/og.jpg', site.url).href,
@@ -55,8 +61,15 @@ const jsonld = {
   }],
   sameAs: [site.instagram, site.youtube],
 };
+
+const faqld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 ---
-<Base title="JM Sport Therapy · Pijat cedera olahraga & sport massage di Gresik" path="/" jsonld={jsonld}>
+<Base title="Sport Massage & Terapi Cedera Olahraga di Gresik | JM Sport" path="/" jsonld={[jsonld, faqld]}>
+  <link slot="head" rel="preload" as="image" href="/video/hero-poster.webp" fetchpriority="high" />
 
   <section class="hero">
     <div class="hin">
@@ -70,21 +83,20 @@ const jsonld = {
         </div>
       </div>
       <div class="vframe">
-        <video src="/video/hero.mp4" poster="/video/hero-poster.jpg" width="540" height="960" autoplay muted loop playsinline controls preload="metadata" aria-label="Video terapi di klinik JM Sport Therapy"></video>
+        <video id="hero-video" src="/video/hero.mp4" poster="/video/hero-poster.webp" width="540" height="960" muted loop playsinline controls preload="none" aria-label="Video terapi di klinik JM Sport Therapy"></video>
+        <script is:inline>
+          // Fetch the video only once the page has loaded and it is on screen.
+          addEventListener('load', function () {
+            var v = document.getElementById('hero-video');
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            new IntersectionObserver(function (e, io) {
+              if (e[0].intersectionRatio >= 0.6) { v.play().catch(function () {}); io.disconnect(); }
+            }, { threshold: 0.6 }).observe(v);
+          });
+        </script>
       </div>
     </div>
   </section>
-
-  <section class="col intro">
-    <p class="txt"><em>Ditangani pakar anatomi.</em><span class="dot" aria-hidden="true"></span>Terapis kami adalah dosen olahraga UNESA. Setiap terapi dilakukan dengan aman dan fokus pada hasil.</p>
-    <dl class="facts">
-      <div><dt>Jam buka</dt><dd>Senin–Jumat, 15.00–20.00</dd></div>
-      <div><dt>Durasi sesi</dt><dd>60–90 menit</dd></div>
-      <div><dt>Fokus</dt><dd>Cedera &amp; recovery</dd></div>
-    </dl>
-  </section>
-
-  <div class="sep" aria-hidden="true"><i></i><i></i><i></i></div>
 
   <section class="col wide" id="layanan">
     <span class="eb">Layanan kami</span>
@@ -92,7 +104,7 @@ const jsonld = {
     <ul class="tiles">
       {services.map((s, i) => (
         <li>
-          <img src={s.img} alt="" loading="lazy" width="600" height="400" />
+          <img src={s.img.replace('.webp', '-480.webp')} srcset={`${s.img.replace('.webp', '-480.webp')} 480w, ${s.img.replace('.webp', '-960.webp')} 960w`} sizes="(max-width: 560px) 100vw, 473px" alt={`Ilustrasi ${s.t.toLowerCase()}`} loading="lazy" decoding="async" width="480" height="300" />
           <div class="tb">
             <span class="tno">{String(i + 1).padStart(2, '0')}</span>
             <h3>{s.t}</h3>
@@ -146,12 +158,14 @@ const jsonld = {
     ) : (
     <div class="ig" data-count={site.instagramPosts.length}><div class="ig-track">
       {site.instagramPosts.map((url) => (
-        <blockquote class="instagram-media ig-card" data-instgrm-permalink={url} data-instgrm-version="14" data-instgrm-captioned>
-          <a href={url} target="_blank" rel="noopener">
-            <span class="ig-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
-            <span>Lihat post ini di Instagram</span>
-          </a>
-        </blockquote>
+        <div class={url.includes('/reel/') ? 'ig-crop reel' : 'ig-crop'}>
+          <blockquote class="instagram-media ig-card" data-instgrm-permalink={url} data-instgrm-version="14">
+            <a href={url} target="_blank" rel="noopener">
+              <span class="ig-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+              <span>Lihat post ini di Instagram</span>
+            </a>
+          </blockquote>
+        </div>
       ))}
     </div></div>
     )}
@@ -159,13 +173,13 @@ const jsonld = {
     <script is:inline>
       (function(){
         var el=document.getElementById('instagram'); if(!el) return;
-        // One row; if the row is wider than the screen, duplicate it and let it scroll.
-        var ig=el.querySelector('.ig'), tr=el.querySelector('.ig-track');
-        if(ig&&tr&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&tr.scrollWidth>ig.clientWidth+1){
-          Array.prototype.slice.call(tr.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.querySelectorAll('a').forEach(function(a){a.tabIndex=-1});tr.appendChild(k);});
-          tr.style.setProperty('--dur',(tr.children.length*6)+'s'); ig.classList.add('moving');
-        }
         function load(){ if(window.__igLoaded) return; window.__igLoaded=1;
+          // One row; if the row is wider than the screen, duplicate it and let it scroll.
+          var ig=el.querySelector('.ig'), tr=el.querySelector('.ig-track');
+          if(ig&&tr&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&tr.scrollWidth>ig.clientWidth+1){
+            Array.prototype.slice.call(tr.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.querySelectorAll('a').forEach(function(a){a.tabIndex=-1});tr.appendChild(k);});
+            tr.style.setProperty('--dur',(tr.children.length*6)+'s'); ig.classList.add('moving');
+          }
           var s=document.createElement('script');
           if(el.querySelector('behold-widget')){ s.type='module'; s.src='https://w.behold.so/widget.js'; }
           else { s.async=true; s.src='https://www.instagram.com/embed.js'; }
@@ -187,7 +201,7 @@ const jsonld = {
 
   <section class="col wide" id="lokasi">
     <div class="loc-card">
-      <img src="/img/help.webp" alt="Terapis membantu pemain sepak bola meregangkan kaki" loading="lazy" width="1000" height="665" />
+      <img src="/img/help-640.webp" srcset="/img/help-640.webp 640w, /img/help-1000.webp 1000w" sizes="(max-width: 760px) 100vw, 480px" decoding="async" alt="Terapis membantu pemain sepak bola meregangkan kaki" loading="lazy" width="1000" height="665" />
       <div class="lc">
         <span class="eb">Kunjungi kami</span>
         <h2>Datang ke klinik di Driyorejo</h2>
@@ -224,20 +238,11 @@ const jsonld = {
   .col{max-width:640px;margin:0 auto;padding:clamp(56px,8vw,96px) 20px;text-align:center}
   .txt{font-size:clamp(18px,1.6vw,20px);line-height:1.55;color:var(--ink);margin:0 0 36px}
   .txt em,.kick em{font-style:normal;color:var(--mute)}
-  .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--blue);margin:0 10px 3px}
   .kick{font-size:clamp(18px,1.6vw,20px);line-height:1.5;margin:0 0 36px}
   .on,.on em{color:#fff}
   .txt.on{color:#E2E8FF}
 
-  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-top:1px solid var(--line)}
-  .facts div{padding:18px 8px}
-  .facts div+div{border-left:1px solid var(--line)}
-  .facts dt{font-size:13px;color:var(--mute);margin-bottom:4px}
-  .facts dd{margin:0;font:600 15px var(--head)}
-  @media (max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}.facts div+div{border-left:0;border-top:1px solid var(--line)}}
 
-  .sep{display:flex;justify-content:center;gap:8px}
-  .sep i{width:4px;height:4px;border-radius:50%;background:var(--line)}
 
   .vframe{background:#1A3FE0;border:1px solid rgba(255,255,255,.22);border-radius:40px;padding:12px;width:min(400px,100%);justify-self:end}
   @media (max-width:860px){.vframe{justify-self:center;width:min(320px,100%)}}
@@ -315,11 +320,17 @@ const jsonld = {
   .ig::-webkit-scrollbar{display:none}
   .ig-track{display:flex;gap:16px;width:max-content;margin:0 auto;padding:0 20px}
   .ig .instagram-media{flex:none;width:326px !important;max-width:326px !important;min-width:0 !important;margin:0 !important}
+  /* Only the post media: the embed's header (54px) and footer are clipped. Posts 4:5, reels 9:16. */
+  .ig-crop{flex:none;width:326px;height:407px;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff}
+  .ig-crop.reel{width:230px;background:#000}
+  .ig .ig-crop :global(iframe.instagram-media){width:324px !important;min-width:324px !important;max-width:none !important;margin:-54px 0 0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important}
+  /* Reels sit pillarboxed in the 4:5 embed frame, so shift to the 228px-wide video in the middle. */
+  .ig .ig-crop.reel :global(iframe.instagram-media){margin-left:-48px !important}
   .ig.moving{overflow:hidden}
-  .ig.moving .ig-track{margin:0;animation:igscroll var(--dur,36s) linear infinite}
+  .ig.moving .ig-track{margin:0;padding:0;animation:igscroll var(--dur,36s) linear infinite}
   .ig.moving:hover .ig-track,.ig.moving:focus-within .ig-track{animation-play-state:paused}
   @keyframes igscroll{to{transform:translateX(calc(-50% - 8px))}}
-  .ig-card{border:1px solid var(--line);border-radius:24px;background:var(--soft);aspect-ratio:4/5;display:flex}
+  .ig-card{background:var(--soft);height:100%;display:flex}
   .ig-card a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--blue);font-weight:500;text-decoration:none;padding:24px}
   .ig-logo{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--blue);color:#fff}
 </style>
