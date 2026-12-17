@@ -6,7 +6,7 @@ export const site = {
     'Sport massage dan terapi cedera olahraga di Driyorejo, Gresik: keseleo, nyeri otot, saraf terjepit. Buka Senin–Jumat, booking lewat WhatsApp.',
   whatsapp: '6285113509029',
   whatsappDisplay: '0851-1350-9029',
-  whatsappText: 'Halo JM Sport Therapy, saya ingin booking sesi terapi.',
+  whatsappText: 'Halo JM Sport Therapy, saya baru lihat website jmsporttherapy.com dan ingin bertanya soal terapinya.',
   address: 'Jl. Raya Aquamarin No.H22-23, Paras, Mulung, Kec. Driyorejo, Kabupaten Gresik, Jawa Timur 61177',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Jl.+Raya+Aquamarin+H22-23+Driyorejo+Gresik',
